@@ -1,0 +1,52 @@
+# rAIros robot config - 12-servo quadruped on a Raspberry Pi
+# Run with:  rairos run config/quadruped.yaml
+name: rex
+
+modules:
+  sight:
+    camera: auto              # picamera2 -> USB webcam -> simulated
+    width: 640
+    height: 480
+    rate_hz: 15
+    detectors: [motion, face, "color:red"]
+
+  hearing:
+    backend: auto             # sounddevice -> simulated
+    device: null              # ALSA device name/index; null = default input
+    loud_db: -12              # dBFS threshold for "hearing.loud" (claps)
+
+  balance:
+    backend: auto             # MPU6050 on I2C bus 1 -> simulated
+    i2c_bus: 1
+    address: 0x68
+    fall_deg: 45
+
+  voice:
+    tts: auto                 # piper -> espeak-ng -> print
+    tts_model: ~/models/piper/en_US-lessac-medium.onnx
+    stt: auto                 # vosk (if model given) -> keyboard text
+    stt_model: ~/models/vosk-model-small-en-us-0.15
+    wake_word: robot
+    use_grammar: true         # restrict Vosk to known commands = far fewer mistakes
+
+  walker:
+    body: quadruped
+    length: 0.20              # hip-to-hip, metres
+    width: 0.10
+    coxa: 0.03
+    femur: 0.06
+    tibia: 0.08
+    height: 0.08
+    stance_radius: 0.07
+    gait: crawl               # static: crawl | dynamic: trot, pace, bound
+    servos: auto              # pca9685 -> simulated
+    servo_addresses: [0x40]
+    # Per-joint calibration. Channels default to leg order FL,FR,RL,RR x coxa,femur,tibia.
+    # offset = servo degrees at joint angle 0; direction = -1 for mirrored servos.
+    servo_map:
+      FR.coxa:  {channel: 3, offset: 90, direction: -1}
+      FR.femur: {channel: 4, offset: 90, direction: -1}
+      FR.tibia: {channel: 5, offset: 90, direction: -1}
+      RR.coxa:  {channel: 9, offset: 90, direction: -1}
+      RR.femur: {channel: 10, offset: 90, direction: -1}
+      RR.tibia: {channel: 11, offset: 90, direction: -1}

@@ -1,0 +1,16 @@
+# Start rAIros on boot:
+#   sudo cp deploy/rairos.service /etc/systemd/system/
+#   sudo systemctl enable --now rairos
+[Unit]
+Description=rAIros robot
+After=network.target sound.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/rairos
+ExecStart=/home/pi/rairos/.venv/bin/rairos run /home/pi/rairos/config/quadruped.yaml
+Restart=on-failure
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

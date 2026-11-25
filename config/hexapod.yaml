@@ -1,0 +1,13 @@
+# rAIros robot config - 18-servo hexapod (two PCA9685 boards)
+name: hexy
+
+modules:
+  sight:   {camera: auto, detectors: [motion, "color:green"]}
+  hearing: {backend: auto}
+  balance: {backend: auto}
+  voice:   {tts: auto, stt: auto, stt_model: ~/models/vosk-model-small-en-us-0.15, wake_word: hexy}
+  walker:
+    body: hexapod
+    gait: wave                 # static: wave, tetrapod | dynamic: tripod
+    servos: auto
+    servo_addresses: [0x40, 0x41]   # channels 0-15 on the first board, 16-17 on the second

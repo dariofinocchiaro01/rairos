@@ -166,4 +166,6 @@ then `registry.register("name", Cls)` to make it usable from YAML.
 
 ```bash
 pytest          # 36 tests: IK round-trips, gait stability, CPG locking, senses, voice, the full robot
-```
+
+
+I wrote this while disabled and in wheelchair but I had the idea before the incident and thought this needed to exist so armed with claude code and a bit of patience I generated this 
